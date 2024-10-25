@@ -4,7 +4,7 @@ TypeScript is JavaScript, but with more features that help determine the types o
 ## 1. Primitive Types
 TypeScript supports primitive types like `number`, `string`, `boolean`, `null`, and `undefined`.
 
-```typescript
+```ts
 const myNumber: number = 42;
 const myString: string = "Hello, TypeScript!";
 const isLearning: boolean = true;
@@ -17,7 +17,7 @@ Use these types to explicitly specify the data type you are working with. TypeSc
 ## 2. Const vs Let
 `const` is used for values that do not change, while `let` is used for values that can change.
 
-```typescript
+```ts
 const pi: number = 3.14;
 let counter: number = 0;
 counter += 1;
@@ -30,7 +30,7 @@ You can declare functions with specific type annotations for arguments and retur
 
 ### Function Declarations
 
-```typescript
+```ts
 function add(a: number, b: number): number {
   return a + b;
 }
@@ -44,7 +44,7 @@ Function declarations are useful when you need a named function that might be re
 
 Arrow functions are a concise syntax for writing functions.
 
-```typescript
+```ts
 const subtract = (a: number, b: number): number => {
   return a - b;
 };
@@ -57,14 +57,14 @@ Arrow functions are often used for inline functions or callbacks due to their sh
 ## 4. Imports and Exports
 You can export variables, functions, or classes from one file to import into another.
 
-```typescript
+```ts
 // mathUtils.ts
 export function multiply(a: number, b: number): number {
   return a * b;
 }
 ```
 
-```typescript
+```ts
 // main.ts
 import { multiply } from './mathUtils';
 let product = multiply(3, 4); // product is 12
@@ -75,7 +75,7 @@ Use `export` and `import` to split your code into reusable modules.
 ## 5. Conditional Logic
 Conditional statements work similarly to JavaScript, with type safety provided.
 
-```typescript
+```ts
 const age: number = 18;
 if (age >= 18) {
   console.log("You are an adult.");
@@ -89,7 +89,7 @@ TypeScript helps you write reliable conditional logic by enforcing proper type u
 ### Ternary Operator
 The ternary operator is a shorthand for simple conditional expressions.
 
-```typescript
+```ts
 const canVote = age >= 18 ? "Yes, you can vote." : "No, you cannot vote.";
 console.log(canVote); // "Yes, you can vote."
 ```
@@ -99,7 +99,7 @@ Use the ternary operator for concise conditional logic when there is a simple tr
 ### Boolean Operators
 TypeScript supports boolean operators like `&&`, `||`, and `!` for combining conditions.
 
-```typescript
+```ts
 const hasID = true;
 const isAdult = age >= 18;
 
@@ -117,7 +117,7 @@ if (hasID && isAdult) {
 ## 6. Loops
 TypeScript supports `for`, `while`, and `for...of` loops.
 
-```typescript
+```ts
 let items: string[] = ["apple", "banana", "cherry"];
 
 // For loop
@@ -143,7 +143,7 @@ Using TypeScript with loops helps prevent errors like trying to access propertie
 ## 7. Arrays
 Arrays in TypeScript can be strongly typed.
 
-```typescript
+```ts
 const numbers: number[] = [1, 2, 3, 4, 5];
 
 // Lookup by index, zero-indexed
@@ -170,7 +170,7 @@ TypeScript enforces consistent types within arrays, preventing mixed types unles
 ## 8. Nullity
 You can use `null` and `undefined` to handle missing values.
 
-```typescript
+```ts
 function greet(name: string | null): string {
   if (name === null) {
     return "Hello, stranger!";
@@ -186,7 +186,7 @@ TypeScript encourages explicit handling of `null` and `undefined` to prevent une
 ### Nullish Coalescing (`??`)
 The `??` operator returns the right-hand value if the left-hand value is `null` or `undefined`.
 
-```typescript
+```ts
 const input: string | null = null;
 const defaultValue = input ?? "Default value";
 console.log(defaultValue); // "Default value"
@@ -197,7 +197,7 @@ The `??` operator is useful for providing default values when a value might be `
 ## 9. Objects
 Define objects with keys and their types. You can use features like conditional chaining and destructuring.
 
-```typescript
+```ts
 type Person = {
   name: string;
   age: number;
@@ -235,7 +235,7 @@ Using conditional chaining (`?.`) allows you to safely access nested properties 
 ## 10. Events and Callbacks
 Functions can be passed as arguments to handle events or callbacks.
 
-```typescript
+```ts
 function onButtonClick(callback: () => void): void {
   console.log("Button clicked!");
   callback();
@@ -251,7 +251,7 @@ TypeScript ensures that the callback has the correct type, avoiding runtime issu
 ## 11. Async/Await
 Use `async` and `await` for handling asynchronous operations.
 
-```typescript
+```ts
 async function fetchData(): Promise<string> {
   const response = await fetch('https://api.example.com/data');
   const data = await response.json();
@@ -264,7 +264,7 @@ Async/await allows you to write asynchronous code that looks synchronous, improv
 ## 12. Promises
 Promises represent future values that can be resolved or rejected.
 
-```typescript
+```ts
 function delay(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -277,7 +277,7 @@ TypeScript enforces correct usage of promises, making asynchronous code easier t
 ## 13. Union and Intersection Types
 Union types allow multiple types, while intersection types combine types.
 
-```typescript
+```ts
 // Union type
 let result: string | number;
 result = "Success";
@@ -294,7 +294,7 @@ Union types (`|`) allow flexibility, while intersection types (`&`) combine mult
 ## 14. Type Narrowing and Guards
 Type narrowing lets you refine types within conditional blocks.
 
-```typescript
+```ts
 function printId(id: string | number): void {
   if (typeof id === "string") {
     console.log(`ID is a string: ${id.toUpperCase()}`);
@@ -309,7 +309,7 @@ Type guards like `typeof` help differentiate between types, allowing you to safe
 ## 15. Generics
 Generics let you write reusable functions or classes that work with any type.
 
-```typescript
+```ts
 function identity<T>(value: T): T {
   return value;
 }
